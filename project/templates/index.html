@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>پنل هوشمند ثبت حسابداری IFRS</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#020617;
+  --card:#020617;
+  --text:#e5e7eb;
+  --muted:#94a3b8;
+  --accent:#38bdf8;
+  --danger:#f87171;
+  --ok:#4ade80;
+}
+
+/* ---------- Reset ---------- */
+*{
+  box-sizing:border-box;
+  font-family:'Vazirmatn',sans-serif;
+}
+
+/* ---------- Animated Background ---------- */
+body{
+  margin:0;
+  min-height:100vh;
+  color:var(--text);
+  background:
+    radial-gradient(circle at 10% 20%, rgba(56,189,248,.15), transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(74,222,128,.12), transparent 40%),
+    linear-gradient(120deg,#020617,#020617,#0f172a);
+  animation:bgMove 20s ease-in-out infinite alternate;
+}
+
+@keyframes bgMove{
+  from{background-position:0% 0%,100% 100%,0% 0%}
+  to{background-position:100% 20%,0% 80%,100% 100%}
+}
+
+/* ---------- Layout ---------- */
+.container{
+  max-width:1000px;
+  margin:auto;
+  padding:40px 20px;
+  animation:pageEnter 1.2s ease;
+}
+
+@keyframes pageEnter{
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1;transform:none}
+}
+
+/* ---------- Card ---------- */
+.card{
+  background:rgba(2,6,23,.88);
+  border-radius:22px;
+  padding:32px;
+  margin-bottom:30px;
+  box-shadow:
+    0 0 40px rgba(56,189,248,.12),
+    inset 0 0 0 1px rgba(148,163,184,.1);
+  animation:cardFloat 6s ease-in-out infinite;
+}
+
+@keyframes cardFloat{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-6px)}
+}
+
+/* ---------- Header ---------- */
+h1{
+  text-align:center;
+  font-weight:800;
+  margin-bottom:10px;
+  animation:titleGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes titleGlow{
+  from{text-shadow:0 0 10px rgba(56,189,248,.3)}
+  to{text-shadow:0 0 20px rgba(56,189,248,.6)}
+}
+
+.subtitle{
+  text-align:center;
+  color:var(--muted);
+  margin-bottom:30px;
+}
+
+/* ---------- Form ---------- */
+textarea{
+  width:100%;
+  background:#020617;
+  color:var(--text);
+  border:1px solid #1e293b;
+  border-radius:14px;
+  padding:16px;
+  font-size:15px;
+  resize:none;
+  transition:.3s;
+}
+
+textarea:focus{
+  outline:none;
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px rgba(56,189,248,.15);
+}
+
+button{
+  width:100%;
+  margin-top:18px;
+  padding:15px;
+  border:none;
+  border-radius:14px;
+  font-size:16px;
+  font-weight:700;
+  background:linear-gradient(135deg,#38bdf8,#0ea5e9);
+  color:#020617;
+  cursor:pointer;
+  position:relative;
+  overflow:hidden;
+}
+
+button::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(120deg,transparent,rgba(255,255,255,.3),transparent);
+  transform:translateX(-100%);
+}
+
+button:hover::after{
+  animation:shine 1s;
+}
+
+@keyframes shine{
+  to{transform:translateX(100%)}
+}
+
+/* ---------- Badges ---------- */
+.badge{
+  display:inline-block;
+  padding:6px 14px;
+  border-radius:999px;
+  font-size:13px;
+  font-weight:600;
+  animation:badgePop .6s ease;
+}
+
+@keyframes badgePop{
+  from{transform:scale(.8);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+
+.badge.ok{background:rgba(74,222,128,.15);color:var(--ok)}
+.badge.warn{background:rgba(248,113,113,.15);color:var(--danger)}
+
+/* ---------- Sections ---------- */
+.section-title{
+  margin:28px 0 12px;
+  font-weight:700;
+  color:var(--accent);
+  position:relative;
+}
+
+.section-title::after{
+  content:"";
+  position:absolute;
+  right:0;
+  bottom:-6px;
+  width:40px;
+  height:2px;
+  background:var(--accent);
+  animation:underline 2s ease infinite alternate;
+}
+
+@keyframes underline{
+  from{width:20px}
+  to{width:60px}
+}
+
+/* ---------- Lists ---------- */
+.list{
+  background:#020617;
+  border-radius:14px;
+  padding:16px;
+}
+
+.list div{
+  display:flex;
+  justify-content:space-between;
+  padding:8px 0;
+  border-bottom:1px dashed #1e293b;
+  animation:listFade .6s ease;
+}
+
+@keyframes listFade{
+  from{opacity:0;transform:translateX(20px)}
+  to{opacity:1;transform:none}
+}
+
+.list div:last-child{border-bottom:none}
+
+/* ---------- Pre ---------- */
+pre{
+  background:#020617;
+  border-radius:14px;
+  padding:18px;
+  white-space:pre-wrap;
+  animation:fadeIn .8s ease;
+}
+
+/* ---------- Error ---------- */
+.error{
+  background:rgba(248,113,113,.15);
+  color:var(--danger);
+  padding:14px;
+  border-radius:12px;
+  margin-bottom:20px;
+  animation:shake .4s;
+}
+
+@keyframes shake{
+  25%{transform:translateX(4px)}
+  50%{transform:translateX(-4px)}
+  75%{transform:translateX(4px)}
+}
+
+/* ---------- Footer ---------- */
+.footer{
+  text-align:center;
+  color:var(--muted);
+  margin-top:40px;
+}
+
+a{color:var(--accent);text-decoration:none}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+  <div class="card">
+    <h1>📘 پنل هوشمند ثبت حسابداری</h1>
+    <div class="subtitle">تحلیل حرفه‌ای • IFRS • ثبت تعهدی</div>
+
+    {% if error %}
+      <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <form method="post">
+      <textarea name="description" rows="4"
+        placeholder="شرح عملیات حسابداری را وارد کنید..."></textarea>
+      <button type="submit">🧠 تحلیل و ثبت</button>
+    </form>
+  </div>
+
+  {% if journal %}
+  <div class="card">
+
+    <span class="badge ok">📅 {{ journal.date }}</span>
+    <span class="badge {% if journal.confidence_score < 70 %}warn{% else %}ok{% endif %}">
+      اطمینان {{ journal.confidence_score }}٪
+    </span>
+
+    <div class="section-title">💳 بدهکار</div>
+    <div class="list">
+      {% for d in journal.debits %}
+      <div><span>{{ d.account }}</span><span>{{ d.amount }}</span></div>
+      {% endfor %}
+    </div>
+
+    <div class="section-title">💰 بستانکار</div>
+    <div class="list">
+      {% for c in journal.credits %}
+      <div><span>{{ c.account }}</span><span>{{ c.amount }}</span></div>
+      {% endfor %}
+    </div>
+
+    {% if journal.risk_warnings %}
+    <div class="section-title">⚠️ هشدارها</div>
+    <pre>{{ journal.risk_warnings | join('\n') }}</pre>
+    {% endif %}
+
+    <div class="section-title">🧠 تحلیل حرفه‌ای</div>
+    <pre>
+زمان شناسایی: {{ journal.analysis.timing_reasoning }}
+
+انتخاب حساب‌ها: {{ journal.analysis.account_reasoning }}
+
+مبلغ: {{ journal.analysis.amount_reasoning }}
+
+استاندارد IFRS: {{ journal.analysis.ifrs_reasoning }}
+    </pre>
+
+  </div>
+  {% endif %}
+
+  <div class="footer">
+    <a href="/history">📜 مشاهده تاریخچه ثبت‌ها</a>
+  </div>
+
+</div>
+</body>
+</html>

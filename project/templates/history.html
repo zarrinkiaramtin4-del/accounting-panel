@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>تاریخچه ثبت‌ها</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn&display=swap" rel="stylesheet">
+<style>
+body{
+  font-family:'Vazirmatn',sans-serif;
+  background:#020617;
+  color:#e5e7eb;
+  margin:0;
+}
+.container{
+  max-width:900px;
+  margin:auto;
+  padding:30px;
+}
+.card{
+  background:#020617;
+  border:1px solid #1e293b;
+  border-radius:14px;
+  padding:20px;
+  margin-bottom:20px;
+}
+.badge{
+  font-size:13px;
+  color:#38bdf8;
+}
+pre{
+  white-space:pre-wrap;
+  color:#cbd5f5;
+}
+a{color:#38bdf8;text-decoration:none}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h2>📜 تاریخچه ثبت‌ها</h2>
+  <a href="/">⬅ بازگشت</a>
+
+  {% for h in history %}
+  <div class="card">
+    <div class="badge">📅 {{ h.date }} | اطمینان {{ h.confidence_score }}٪</div>
+    <pre>{{ h.operation_type }}</pre>
+  </div>
+  {% endfor %}
+</div>
+
+</body>
+</html>
